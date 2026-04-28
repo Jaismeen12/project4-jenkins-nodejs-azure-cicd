@@ -1,74 +1,89 @@
----
-page_type: sample
-languages:
-- azdeveloper
-- javascript
-- bicep
-products:
-- azure
-- azure-app-service
-- azure-cosmos-db
-- azure-virtual-network
-- azure-key-vault
-- azure-cache-redis
-urlFragment: msdocs-nodejs-mongodb-azure-sample-app
-name: Deploy a Express.js web app with MongoDB in Azure
-description: This is a CRUD web app that uses Express.js and Azure Cosmos DB.
----
-<!-- YAML front-matter schema: https://review.learn.microsoft.com/en-us/help/contribute/samples/process/onboarding?branch=main#supported-metadata-fields-for-readmemd -->
+Project 4: Jenkins CI/CD Pipeline for Node.js + MongoDB App on Azure
 
-# Deploy a Express.js web app with MongoDB in Azure
+Aim: To build a CI/Cd pipeline where Jenkins will take code from GitHub, build it, package it, and deploy it to Azure App services. 
 
-This is a CRUD (create-read-update-delete) web app that uses Express.js and Azure Cosmos DB. The Node.js app is hosted in a fully managed Azure App Service. This app is designed to be be run locally Linux Node.js container in Azure App Service. You can either deploy this project by following the tutorial [*Tutorial: Deploy a Node.js + MongoDB web app to Azure*](https://learn.microsoft.com/azure/app-service/tutorial-nodejs-mongodb-app) or by using the [Azure Developer CLI (azd)](https://learn.microsoft.com/azure/developer/azure-developer-cli/overview) according to the instructions below.
+GitHub Repo
+   |
+   | 1. Jenkins CI Pipeline pulls code
+   v
+Jenkins Build Pipeline
+   |
+   | - npm install
+   | - npm build
+   | - npm test
+   | - package app as artifact
+   v
+Jenkins Artifact Storage
+   |
+   | 2. Jenkins CD Pipeline retrieves artifact
+   v
+Jenkins Release Pipeline
+   |
+   | - Azure login using Service Principal
+   | - deploy package to Azure App Service
+   v
+Azure App Service
+   |
+   | connects using connection string
+   v
+Azure Cosmos DB for MongoDB / MongoDB Database 
 
-## Run the sample
+Tools & Technologies Used
+Tool / Service	 - Purpose
+GitHub - Source code repository
+Jenkins	 - CI/CD automation
+Docker - Running Jenkins container locally
+Node.js - Application runtime
+npm	 - Dependency management
+Azure App Service  - Hosting Node.js application
+Azure Cosmos DB for MongoDB	 - MongoDB-compatible database
+Azure CLI	- Azure resource configuration
+PowerShell	- Command-line execution
+Kudu Zip Deploy	 - Deployment to Azure App Service
 
-This project has a [dev container configuration](.devcontainer/), which makes it easier to develop apps locally, deploy them to Azure, and monitor them. The easiest way to run this sample application is inside a GitHub codespace. Follow these steps:
+Jenkins Pipeline Stages
+1. Clone Code
+Clones the application source code from GitHub.
 
-1. Fork this repository to your account. For instructions, see [Fork a repo](https://docs.github.com/get-started/quickstart/fork-a-repo).
+2. Install Dependencies
+Installs Node.js dependencies using:
+npm install
 
-1. From the repository root of your fork, select **Code** > **Codespaces** > **+**.
+3. Build Validation
+Validates installed dependencies using:
+npm list --depth=0
 
-1. In the codespace terminal, run the following command:
+4. Package Artifact
+Packages the application into a ZIP file:
 
-    ```shell
-    npm install && npm start
-    ```
+project4-build.zip
+5. Archive Artifact
+Stores the ZIP artifact inside Jenkins.
 
-1. When you see the message `Your application running on port 3000 is available.`, click **Open in Browser**.
+6. Deploy to Azure App Service
+Deploys the ZIP artifact to Azure App Service using Azure publish profile credentials stored securely in Jenkins.
 
-### Quick deploy
+7. Verify Deployment
+Checks whether the deployed Azure Web App is responding successfully.
 
-This project is designed to work well with the [Azure Developer CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/overview), which makes it easier to develop apps locally, deploy them to Azure, and monitor them. 
+Azure Resources Created: Resource Group, App Service Plan, Azure Web App, Azure Cosmos DB for MongoDB.
 
-🎥 Watch a deployment of the code in [this screencast](https://www.youtube.com/watch?v=JDlZ4TgPKYc).
+Final Outcome
+The project successfully demonstrates a complete CI/CD workflow:
+GitHub → Jenkins → Build Artifact → Azure App Service → Cosmos DB MongoDB
 
-Steps for deployment:
+Skills Demonstrated
+Jenkins pipeline creation
+CI/CD automation
+Azure App Service deployment
+Azure Cosmos DB MongoDB integration
+Docker-based Jenkins setup
+Secure credential handling
+Artifact packaging and deployment
+Azure CLI usage
+GitHub secret protection troubleshooting
+Cloud deployment debugging
 
-1. Sign up for a [free Azure account](https://azure.microsoft.com/free/)
-2. Install the [Azure Dev CLI](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd). (If you opened this repository in a Dev Container, it's already installed for you.)
-3. Log in to Azure.
-
-    ```shell
-    azd auth login
-    ```
-
-4. Provision and deploy all the resources:
-
-    ```shell
-    azd up
-    ```
-
-    It will prompt you to create a deployment environment name, pick a subscription, and provide a location (like `westeurope`). Then it will provision the resources in your account and deploy the latest code. If you get an error with deployment, changing the location (like to "centralus") can help, as there may be availability constraints for some of the resources.
-
-5. When `azd` has finished deploying, you'll see an endpoint URI in the command output. Visit that URI, and you should see the CRUD app! 🎉 If you see an error, open the Azure Portal from the URL in the command output, navigate to the App Service, select Logstream, and check the logs for any errors.
-
-6. When you've made any changes to the app code, you can just run:
-
-    ```shell
-    azd deploy
-    ```
-
-## Getting help
-
-If you're working with this project and running into issues, please post in [Issues](/issues).
+Author
+Jaismeen Kaur
+Cloud / DevOps Learner | Azure | Jenkins | Docker | CI/CD | GitHub
